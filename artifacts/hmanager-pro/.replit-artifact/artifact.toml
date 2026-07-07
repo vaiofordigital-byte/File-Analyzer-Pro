@@ -1,0 +1,23 @@
+kind = "mobile"
+previewPath = "/"
+title = "HManager Pro"
+version = "1.0.0"
+id = "artifacts/hmanager-pro"
+router = "expo-domain"
+
+[[services]]
+name = "expo"
+ensurePreviewReachable = "/status"
+paths = [ "/" ]
+localPort = 18794
+
+[services.development]
+run = "pnpm --filter @workspace/hmanager-pro run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/hmanager-pro", "run", "build" ]
+run = [ "pnpm", "--filter", "@workspace/hmanager-pro", "run", "serve" ]
+
+[services.env]
+PORT = "18794"
+BASE_PATH = "/"
